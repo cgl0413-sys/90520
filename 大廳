@@ -1,0 +1,184 @@
+HTML
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>（填入你的名字）的遊戲基地</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f19;
+    --card: #151c2e;
+    --card-hover: #1d2740;
+    --cyan: #00f5d4;
+    --purple: #9b5de5;
+    --gold: #ffd166;
+    --text: #f8f9fa;
+    --muted: #94a3b8;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(155, 93, 229, 0.18), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(0, 245, 212, 0.15), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .container {
+    width: min(860px, 100%);
+  }
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0, 245, 212, 0.12);
+    border: 1px solid rgba(0, 245, 212, 0.35);
+    color: var(--cyan);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    background: linear-gradient(90deg, #ffffff, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    background: var(--card-hover);
+    border-color: var(--cyan);
+    box-shadow: 0 18px 42px rgba(0, 245, 212, 0.15);
+  }
+  .card.dice-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 18px 42px rgba(255, 209, 102, 0.15);
+  }
+  .icon {
+    font-size: 3.2rem;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .dice-card .tag {
+    color: var(--gold);
+  }
+  .card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+  .card p {
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+  .play-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #0b0f19;
+    background: linear-gradient(135deg, var(--cyan), #38bdf8);
+    transition: filter 0.2s ease, transform 0.15s ease;
+  }
+  .dice-card .play-btn {
+    background: linear-gradient(135deg, var(--gold), #ff9f1c);
+  }
+  .play-btn:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+  }
+  footer {
+    text-align: center;
+    margin-top: 44px;
+    color: #64748b;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">GAME ARCADE LOBBY</div>
+      <h1>（填入你的名字）的遊戲基地</h1>
+      <p class="subtitle">歡迎來到我的網頁作品集！選擇一款遊戲，立刻展開對決 👇</p>
+    </header>
+
+    <main class="grid">
+      <!-- 遊戲卡片 1：猜拳遊戲 -->
+      <article class="card">
+        <div>
+          <div class="icon">✌️</div>
+          <div class="tag">STAGE 01 • 經典心理戰</div>
+          <h2>猜拳終極大對決</h2>
+          <p>剪刀、石頭、布！考驗你的預判能力與反應速度，與電腦來場緊張刺激的猜拳勝負，看看誰才是真正的猜拳之王！</p>
+        </div>
+        <a href="rps.html" class="play-btn">🚀 開始遊玩</a>
+      </article>
+
+      <!-- 遊戲卡片 2：擲雙骰遊戲 -->
+      <article class="card dice-card">
+        <div>
+          <div class="icon">🎲</div>
+          <div class="tag">STAGE 02 • 幸運與機率</div>
+          <h2>擲雙骰子大對決</h2>
+          <p>裝備你的專屬神兵，擲出雙骰比拼點數！率先搶下 3 勝即刻封神，擲出「豹子」更能直接通殺對手！</p>
+        </div>
+        <a href="dice.html" class="play-btn">🎲 開始遊玩</a>
+      </article>
+    </main>
+
+    <footer>
+      © 2026 Python 轉網頁遊戲作品集 • Deployed on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
